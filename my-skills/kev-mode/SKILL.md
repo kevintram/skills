@@ -1,6 +1,6 @@
 ---
 name: kev-mode
-description: End-to-end delivery workflow — mark Linear issue(s) In Progress, implement, run review-and-clean, run an adversarial mitchellh-judge subagent, commit, push and open a PR, and attach evidence screenshots to the Linear issue.
+description: End-to-end delivery workflow — mark Linear issue(s) In Progress, implement, run review-and-clean, run an adversarial mitchellh-judge subagent, commit, push and open a PR, and process the Linear issue(s) with evidence and updated status.
 disable-model-invocation: true
 ---
 
@@ -36,14 +36,16 @@ Execute the requested task end to end using this workflow. Complete each phase i
 
 ## 6. Push & Open PR
 
-- Push the branch to the remote and open a pull request.
+- Push the branch to the remote and open a pull request (when applicable).
 - Include a concise summary, verification notes, and links/references to the relevant Linear issue(s).
 
-## 7. Evidence Screenshots on Linear
+## 7. Process Linear Issue(s)
 
-- Capture screenshots demonstrating the working change. Save screenshots outside the repo (or clean them up) so no untracked artifacts are left behind.
+- Update the relevant Linear issue(s) so they accurately reflect the state of the work:
+    - Move the status to the appropriate state matching the team's workflow (e.g., **In Review** if a PR is open awaiting review, or **Done**/closed if the PR is merged or no PR is used).
+    - Link the PR (if applicable and not auto-linked) and leave a concise update covering what changed and how it was verified, checking off acceptance criteria or updating relevant fields as needed.
+- Capture and attach evidence screenshots demonstrating the working change (keep screenshot files outside the repo or clean them up so no untracked artifacts are left behind).
     - If the change has no visual UI surface (e.g., pure backend/CLI/refactor), skip screenshots and note why.
-- Attach the screenshots (and the PR link, if not auto-linked) to the relevant Linear issue(s).
     - If your Linear integration cannot upload image files directly, state that clearly and provide the saved screenshot paths so the user can attach them.
 
 ## Follow-up Issues
