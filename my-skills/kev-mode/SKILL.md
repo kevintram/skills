@@ -1,6 +1,6 @@
 ---
 name: kev-mode
-description: End-to-end delivery workflow — mark Linear issue(s) In Progress, implement, run review-and-clean, run an adversarial mitchellh-judge subagent, commit, push and open a PR, and process the Linear issue(s) with evidence and updated status.
+description: End-to-end delivery workflow — mark Linear issue(s) In Progress, implement, run review-and-clean, run an adversarial mitchellh-judge subagent, commit, then finish with end-to-end verification and visual evidence, push/PR, and processing the Linear issue(s).
 disable-model-invocation: true
 ---
 
@@ -11,42 +11,43 @@ Execute the requested task end to end using this workflow. Complete each phase i
 ## 1. Linear & Branch Setup
 
 - Locate the relevant Linear issue(s) and move them to **In Progress**.
-- Make sure you are on a dedicated feature branch (not `main`/`master`). If the Linear issue specifies a branch name, prefer it.
+- Follow the repo's branching convention: use a dedicated feature branch when `main`/`master` is protected or PR-based (preferring the Linear issue's branch name if specified); otherwise working directly on `main` is fine.
 
-## 2. Implement & Verify
+## 2. Implement
 
-- Implement the requested change.
-- Run the project's relevant build, typecheck, lint, and automated test checks.
-- Run and test the change **end to end** (exercise the actual app, UI, CLI, or API flow—not just unit tests or typechecks) to verify it works in practice.
+- Implement the requested change against the Linear issue's requirements and acceptance criteria.
 
 ## 3. Review & Clean (`review-and-clean`)
 
 - Follow `/review-and-clean` (read `~/.agents/skills/review-and-clean/SKILL.md` and apply it directly) on your changes:
     - Question the diff from first principles, simplify overengineering, check abstractions, and prune unnecessary tests.
-- Re-run verification after cleanup edits.
 
 ## 4. Adversarial Subagent Review (`mitchellh-judge`)
 
 - Spawn a **fresh subagent** and instruct it to follow `/mitchellh-judge` (`~/.agents/skills/mitchellh-judge/SKILL.md`) against the full diff.
-- Triage every finding honestly: fix legitimate bugs, edge cases, regressions, or weak spots, then re-run verification.
+- Triage every finding honestly: fix legitimate bugs, edge cases, regressions, or weak spots.
 
 ## 5. Commit (`commit`)
 
 - Follow `/commit` (`~/.agents/skills/commit/SKILL.md`) to split the changes into logical, well-explained commits with message bodies and passing validation.
 
-## 6. Push & Open PR
+## 6. Finish: E2E Verify, Ship & Process Linear Issue(s)
 
-- Push the branch to the remote and open a pull request (when applicable).
-- Include a concise summary, verification notes, and links/references to the relevant Linear issue(s).
-
-## 7. Process Linear Issue(s)
-
-- Update the relevant Linear issue(s) so they accurately reflect the state of the work:
-    - Move the status to the appropriate state matching the team's workflow (e.g., **In Review** if a PR is open awaiting review, or **Done**/closed if the PR is merged or no PR is used).
-    - Link the PR (if applicable and not auto-linked) and leave a concise update covering what changed and how it was verified, checking off acceptance criteria or updating relevant fields as needed.
-- Capture and attach evidence screenshots demonstrating the working change (keep screenshot files outside the repo or clean them up so no untracked artifacts are left behind).
-    - If the change has no visual UI surface (e.g., pure backend/CLI/refactor), skip screenshots and note why.
-    - If your Linear integration cannot upload image files directly, state that clearly and provide the saved screenshot paths so the user can attach them.
+- **Verify end to end & capture visual evidence:**
+    - Ensure the project's relevant build, typecheck, lint, and automated test checks pass, and test the completed change **end to end**—exercise the actual app, UI, CLI, or API flow to confirm every requirement and acceptance criterion works cleanly in practice.
+    - Capture **issue-specific screenshot(s)** of the completed work—focused directly on the UI, state, or behavior changed for this issue (not generic or unrelated screens).
+    - Record a **short video** when relevant—such as animations, transitions, interactive multi-step flows, or dynamic behavior that static screenshots cannot clearly show.
+    - **Inspect every screenshot and video yourself** before using them (actually view the captured image/video files) to verify they clearly demonstrate the completed issue and look right—not blank, clipped, stale, or broken.
+    - Keep captured files outside the repo (or clean them up) so no untracked artifacts are left behind.
+    - If verification or visual inspection turns up a problem, fix it, commit the fix, and re-verify before shipping.
+    - If the change has no visual UI surface (e.g., pure backend/CLI/refactor), skip visual captures and note why.
+- **Push & open PR:**
+    - Push the branch to the remote and open a pull request (when applicable).
+    - Include a concise summary, E2E verification notes, and links/references to the relevant Linear issue(s).
+- **Process Linear issue(s):**
+    - Attach the verified screenshot(s) (and video, if recorded) to the Linear issue(s). If your Linear integration cannot upload media files directly, state that clearly and provide the saved file paths so the user can attach them.
+    - Link the PR (if applicable and not auto-linked) and leave a concise update covering what changed and how it was tested end to end, checking off acceptance criteria or updating relevant fields as needed.
+    - Move the status to the appropriate state matching the team's workflow (e.g., **In Review** if a PR is open awaiting review, or **Done**/closed if the PR is merged or you pushed straight to main).
 
 ## Follow-up Issues
 
