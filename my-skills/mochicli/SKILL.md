@@ -1,11 +1,11 @@
 ---
 name: mochicli
-description: Read and write Mochi.cards flashcards through the `mochicli` command-line tool. Use when the user asks to find, list, search, create, edit, tag, move, archive, trash or restore Mochi cards or decks, turn notes into flashcards, check due cards or review stats, or mentions Mochi, mochi.cards, spaced-repetition cards in Mochi, or `mochicli`.
+description: Read and write Mochi.cards spaced repetition (SRS) flashcards through the `mochicli` command-line tool. Use when the user asks to find, list, search, create, edit, tag, move, archive, trash or restore Mochi cards or decks, turn notes into flashcards, check due cards or review stats, or mentions Mochi, mochi.cards, spaced-repetition cards in Mochi, or `mochicli`.
 ---
 
 # mochicli
 
-`mochicli` is a CLI for the Mochi.cards API. Use it instead of calling the API directly.
+[Mochi](https://mochi.cards) is a spaced repetition (SRS) flashcard app. `mochicli` is a CLI for its API; use it instead of calling the API directly.
 
 ## Setup
 
