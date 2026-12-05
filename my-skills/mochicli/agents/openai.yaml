@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mochi CLI"
+  short_description: "Work with Mochi.cards flashcards from the command line"
+  default_prompt: "Use $mochicli to find, read, create, or update Mochi cards and decks safely with mochicli."
