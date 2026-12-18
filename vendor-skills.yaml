@@ -113,3 +113,9 @@ vendors:
     skills:
       - name: ponytail
         url: https://skills.sh/dietrichgebert/ponytail/ponytail
+
+  - source: janestreet/agent_skills
+    url: https://skills.sh/janestreet/agent_skills
+    skills:
+      - name: socratic-tutor
+        url: https://skills.sh/janestreet/agent_skills/socratic-tutor
