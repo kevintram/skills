@@ -12,6 +12,7 @@ Deliver the task end to end. For multiple or large issues, you're free to split 
 
 - Move the Linear issue(s) to **In Progress**.
 - Follow the repo's branching convention: use a feature branch when `main` is protected or PR-based (preferring the issue's branch name), or work directly on `main` otherwise.
+- For PR-based work too large to review comfortably as one PR, split it into a **GitHub stack** (`gh stack`) of small, dependent layers: `gh stack init <branch>`, then `gh stack add <branch>` for each layer on top. Each layer should be reviewable and pass checks on its own. Keep small changes as a single PR, and independent changes as separate PRs.
 
 ## 2. Implement
 
@@ -41,6 +42,7 @@ Deliver the task end to end. For multiple or large issues, you're free to split 
 2. **Ship**
    - Push your branch and open a PR (when applicable) with a concise summary, verification notes, and Linear issue link(s).
    - In the PR description, include a **file-by-file breakdown** covering every changed file, with one line explaining each change in that file.
+   - For a stack, run `gh stack submit --auto --open` instead to push every branch and open linked PRs, then edit each PR so its title, description, and file-by-file breakdown cover only that layer's diff. Fix review feedback on the layer it belongs to, then `gh stack rebase --upstack` and `gh stack push`.
 3. **Process Linear**
    - Attach the verified screenshot(s) and video (or share the local paths if your integration cannot upload files).
    - Leave a short update covering what changed and how it was tested, link the PR if not auto-linked, and check off acceptance criteria as needed.
