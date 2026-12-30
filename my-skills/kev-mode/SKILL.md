@@ -40,6 +40,7 @@ Deliver the task end to end. For multiple or large issues, you're free to split 
    - If there is no visual UI surface, skip captures and note why.
 2. **Ship**
    - Push your branch and open a PR (when applicable) with a concise summary, verification notes, and Linear issue link(s).
+   - In the PR description, include a **file-by-file breakdown** covering every changed file, with one line explaining each change in that file.
 3. **Process Linear**
    - Attach the verified screenshot(s) and video (or share the local paths if your integration cannot upload files).
    - Leave a short update covering what changed and how it was tested, link the PR if not auto-linked, and check off acceptance criteria as needed.
